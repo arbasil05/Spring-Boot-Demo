@@ -18,5 +18,8 @@ public class Note {
     public String content;
 
     public Integer userId;
+
+    public String fileName;
+    public String filePath;
     
 }

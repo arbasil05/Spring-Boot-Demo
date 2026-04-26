@@ -2,8 +2,10 @@ package com.example.notes.controller;
 
 import com.example.notes.model.Note;
 import com.example.notes.service.NoteService;
-import org.springframework.data.relational.core.sql.Not;
+import org.springframework.core.io.Resource;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.security.Principal;
 import java.util.List;
@@ -19,8 +21,11 @@ public class NotesController {
     }
 
     @PostMapping("/create")
-    public Note createNote(@RequestBody Note note, Principal principal){
-        return noteService.add(note,principal.getName());
+    public Note createNote(@RequestParam String title,
+                           @RequestParam String content,
+                           @RequestParam(required = false) MultipartFile file,
+                           Principal principal){
+        return noteService.add(title,content,file,principal.getName());
     }
 
     @GetMapping("/all")
@@ -31,6 +36,11 @@ public class NotesController {
     @DeleteMapping("/delete/{id}")
     public String deleteNote(@PathVariable int id, Principal principal){
         return noteService.deleteNote(id,principal.getName());
+    }
+
+    @GetMapping("/file/{id}")
+    public ResponseEntity<Resource> getFile(@PathVariable int id, Principal principal) {
+        return noteService.getFile(id, principal.getName());
     }
 
 
